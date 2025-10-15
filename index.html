@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Tembakan - WEN SENSI</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #111;
+    cursor: none;
+  }
+  #target {
+    position: absolute;
+    width: 150px;
+    height: auto;
+    user-select: none;
+  }
+  #crosshair {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border: 2px solid red;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+  #score {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div id="score">Score: 0</div>
+<img id="target" src="target_character.png" alt="target">
+<div id="crosshair"></div>
+
+<script>
+const target = document.getElementById('target');
+const crosshair = document.getElementById('crosshair');
+const scoreDisplay = document.getElementById('score');
+let score = 0;
+let direction = 1;
+
+let x = window.innerWidth / 2;
+let y = window.innerHeight / 2;
+
+function moveTarget() {
+  x += direction * (Math.random() * 10);
+  if (x < 0 || x > window.innerWidth - target.width) {
+    direction *= -1;
+  }
+  target.style.left = x + 'px';
+  target.style.top = y + 'px';
+}
+
+setInterval(moveTarget, 60);
+
+document.addEventListener('mousemove', e => {
+  crosshair.style.left = e.clientX + 'px';
+  crosshair.style.top = e.clientY + 'px';
+});
+
+document.addEventListener('click', e => {
+  const rect = target.getBoundingClientRect();
+  if (
+    e.clientX >= rect.left &&
+    e.clientX <= rect.right &&
+    e.clientY >= rect.top &&
+    e.clientY <= rect.bottom
+  ) {
+    score++;
+    scoreDisplay.textContent = 'Score: ' + score;
+    target.style.filter = 'brightness(0.5)';
+    setTimeout(() => target.style.filter = 'brightness(1)', 150);
+  }
+});
+</script>
+</body>
+</html>
